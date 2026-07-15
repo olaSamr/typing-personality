@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Personality Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">
+                <span class="title-icon">&#9000;</span>
+                Typing Personality
+                <span class="title-accent">Analyzer</span>
+            </h1>
+            <p class="subtitle">How you type reveals who you are. Not <em>what</em> you write &mdash; <em>how</em> you write it.</p>
+        </header>
+
+        <!-- Prompt Section -->
+        <section class="prompt-section" id="prompt-section">
+            <div class="prompt-card">
+                <span class="prompt-label">Your prompt:</span>
+                <p class="prompt-text" id="prompt-text"></p>
+                <button class="btn btn-secondary" id="new-prompt-btn" title="Get a different prompt">&#8635; New prompt</button>
+            </div>
+        </section>
+
+        <!-- Typing Area -->
+        <section class="typing-section" id="typing-section">
+            <div class="typing-container">
+                <textarea
+                    id="typing-area"
+                    class="typing-area"
+                    placeholder="Start typing here..."
+                    spellcheck="false"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                ></textarea>
+                <div class="typing-stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-label">WPM</span>
+                        <span class="stat-value" id="live-wpm">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Words</span>
+                        <span class="stat-value" id="live-words">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Corrections</span>
+                        <span class="stat-value" id="live-corrections">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Time</span>
+                        <span class="stat-value" id="live-time">0:00</span>
+                    </div>
+                </div>
+            </div>
+            <p class="typing-hint">Type at least 50 words for an accurate analysis. More is better.</p>
+            <button class="btn btn-primary btn-analyze" id="analyze-btn" disabled>
+                <span class="btn-text">Analyze My Typing</span>
+                <span class="btn-icon">&#10132;</span>
+            </button>
+        </section>
+
+        <!-- Real-time Visualizer -->
+        <section class="visualizer-section" id="visualizer-section">
+            <h3 class="section-title">Live Keystroke Rhythm</h3>
+            <canvas id="rhythm-canvas" class="rhythm-canvas"></canvas>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section hidden" id="results-section">
+            <div class="results-header">
+                <h2 class="results-title">Your Typing Personality</h2>
+                <p class="results-subtitle" id="results-tagline"></p>
+            </div>
+
+            <!-- Personality Traits -->
+            <div class="traits-grid" id="traits-grid">
+                <!-- Filled dynamically -->
+            </div>
+
+            <!-- Radar Chart -->
+            <div class="chart-container">
+                <h3 class="section-title">Personality Radar</h3>
+                <canvas id="radar-canvas" class="radar-canvas"></canvas>
+            </div>
+
+            <!-- Speed Heatmap -->
+            <div class="heatmap-container">
+                <h3 class="section-title">Speed Heatmap</h3>
+                <p class="section-desc">Your typing speed over the session &mdash; lighter = faster</p>
+                <canvas id="heatmap-canvas" class="heatmap-canvas"></canvas>
+            </div>
+
+            <!-- Typing Signature -->
+            <div class="signature-container">
+                <h3 class="section-title">Your Typing Signature</h3>
+                <p class="section-desc">A unique waveform generated from your keystroke rhythms</p>
+                <canvas id="signature-canvas" class="signature-canvas"></canvas>
+            </div>
+
+            <!-- Comparison to Average -->
+            <div class="comparison-container">
+                <h3 class="section-title">vs. Average Typist</h3>
+                <div class="comparison-bars" id="comparison-bars">
+                    <!-- Filled dynamically -->
+                </div>
+            </div>
+
+            <!-- Session History -->
+            <div class="history-container" id="history-container">
+                <h3 class="section-title">Session History</h3>
+                <div class="history-list" id="history-list">
+                    <!-- Filled dynamically -->
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="results-actions">
+                <button class="btn btn-primary" id="retake-btn">Type Again</button>
+                <button class="btn btn-secondary" id="share-btn">Copy Results</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
